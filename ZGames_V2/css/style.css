@@ -51,9 +51,11 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .nav {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;               /* le menu passe sous le logo si la place manque */
   justify-content: space-between;
-  gap: 16px;
-  height: 60px;
+  gap: 8px 16px;
+  min-height: 60px;              /* min-height au lieu de height : l'en-tête peut grandir */
+  padding-block: 10px;
 }
 
 .logo {
@@ -68,12 +70,19 @@ code { font-family: var(--mono); font-size: 0.9em; }
 
 .nav-links {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 4px 24px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.nav-links a { color: var(--muted); text-decoration: none; }
+.nav-links a {
+  display: inline-block;
+  padding-block: 6px;            /* zone de clic plus grande au doigt */
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
 .nav-links a:hover { color: var(--text); text-decoration: underline; }
 
 /* ---------- Boutons, étiquettes ---------- */
@@ -372,8 +381,9 @@ footer {
 footer .container {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 4px 16px;
 }
 
 /* ---------- Responsive ---------- */
@@ -382,10 +392,22 @@ footer .container {
 }
 
 @media (max-width: 560px) {
-  .nav-links { gap: 14px; font-size: 0.95rem; }
+  .nav-links { gap: 4px 14px; font-size: 0.95rem; }
+  .logo { font-size: 1.15rem; }
+  footer { padding-block: 16px; }
+  footer .container {            /* pied de page empilé et centré sur mobile */
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
   .hero { padding-block: 36px 28px; }
   .stat { padding-right: 12px; margin-right: 12px; }
   .search { width: 100%; }
   .toolbar { width: 100%; }
   .hud .btn { margin-left: 0; }
+}
+
+@media (max-width: 360px) {
+  .nav { justify-content: center; }  /* très petits écrans : logo et menu centrés l'un sous l'autre */
+  .nav-links { justify-content: center; }
 }
