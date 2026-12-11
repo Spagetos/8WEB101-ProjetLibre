@@ -41,6 +41,8 @@ Lien : https://github.com/Spagetos/8WEB101-ProjetLibre
 
 Lien : https://spagetos.github.io/8WEB101-ProjetLibre/ZGames_V2/index.html
 
+QR Code (ZGames_V2/sitewebqrcode.png)
+
 ## Structure
 
 ```
