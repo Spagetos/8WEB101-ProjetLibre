@@ -325,7 +325,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
   background: #14152b;
   touch-action: none;
 }
-.game-container canvas { display: block; }
+.game-container canvas { display: block; max-width: 100%; }
 
 .error {
   padding: 14px 18px;
@@ -388,7 +388,7 @@ footer .container {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .game-layout { grid-template-columns: 1fr; }
+  .game-layout { grid-template-columns: minmax(0, 1fr); } /* minmax(0,…) : la colonne ne s'élargit plus pour le canvas */
 }
 
 @media (max-width: 560px) {
